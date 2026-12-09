@@ -1,6 +1,6 @@
 # Telegram Job Search Report
 
-Static job search register from Telegram, covering November 7 to December 8, 2026. The report contains 321 messages.
+Static job search register from Telegram, covering November 7 to December 8, 2026. The report contains 329 messages.
 
 [Open the report](https://coxdn.github.io/telegram-job-search-report/job-search-register.html)
 
