@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Реестр ВК</title><style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#202832;background:#f6f7f9;font-size:16px;line-height:1.55}
+*{box-sizing:border-box}body{margin:0}main{max-width:62rem;margin:auto;padding:2rem 1.25rem 5rem}h1{font-size:2rem;line-height:1.2;margin:0 0 1rem}h2{font-size:1.3rem;margin:0 0 .7rem}h3{font-size:1rem}p{margin:.6rem 0}a{color:#174f8e}button,input,select{font:inherit}button,select,input[type=search]{border:1px solid #94a3b8;border-radius:5px;padding:.45rem .65rem;background:white;color:inherit}button{cursor:pointer}button:hover{background:#edf3f9}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #bd8521;outline-offset:3px}.notice,.controls,.author-group{border:1px solid #c8d3e0;border-radius:10px;background:white;padding:1.1rem;margin:1.3rem 0}.muted,.metadata,#storage-status{color:#4b5868;font-size:.9rem}.notice{border-left:4px solid #a66b14}.counts{font-weight:600}.controls-row{display:flex;flex-wrap:wrap;align-items:end;gap:.75rem;margin:.8rem 0}.controls label{display:flex;flex-direction:column;gap:.2rem}.controls input[type=search]{min-width:15rem;max-width:100%;width:100%}.search-label{flex:1 1 20rem}.controls select{max-width:100%}.tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.author-process{display:flex;align-items:center;gap:.5rem;font-weight:600;margin:1rem 0}.author-process input{width:1.3rem;height:1.3rem;accent-color:#217144}.author-group.is-processed{border-left:5px solid #328658}.author-group.is-partially-processed{border-left:5px solid #bb8a29}.identity,.actions{display:flex;flex-wrap:wrap;gap:.3rem 1rem}.metadata{display:flex;flex-direction:column;gap:.15rem}.publication-heading{font-weight:600;margin-top:1.3rem}.message-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:1rem 0;padding:.9rem;border-left:3px solid #a7b8cc;background:#f7f9fc}.bio{white-space:pre-wrap}.author-history{margin:1.5rem 0 0 1rem;padding-left:1rem;border-left:3px solid #c8d3e0}.author-history summary{cursor:pointer;font-weight:600;padding:.4rem 0}.history-content article{padding:1rem 0;border-bottom:1px solid #dfe5ee}article{scroll-margin-top:1rem}article.filter-match{outline:2px solid #bd8521;outline-offset:5px}.author-group{overflow-wrap:anywhere}[hidden]{display:none!important}.empty{padding:1.5rem 0}footer{margin-top:2rem;color:#4b5868;font-size:.9rem}@media(max-width:600px){main{padding:1.25rem .75rem 4rem}.notice,.controls,.author-group{padding:.85rem}h1{font-size:1.7rem}.author-history{margin-left:.35rem;padding-left:.65rem}.controls-row>label{width:100%}.controls input[type=search]{min-width:0}}
+
+.primary-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.4rem 0 1rem}
+.primary-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:.5rem .9rem;border:1px solid #174f8e;border-radius:6px;background:#174f8e;color:#fff;text-decoration:none;font-weight:600}
+.primary-actions a:hover{background:#103b6b;border-color:#103b6b}
+.message-original{display:block;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.message-original:hover{color:#174f8e}
+</style></head>
+<body><main><h1>Реестр ВК</h1><p class="counts">Подтверждённых записей: 7. Блоков авторов: 4.</p>
+<div class="notice" aria-label="Состояние поиска"><p>В отчёте 3 подтверждённые находки. Гильдия Парикмахеров: стена за месяц проверена, остаётся одно расхождение комментариев 214/212. Продолжается очередь источников..</p><p>Записей в журнале проверок источников: 14. Просмотренных объектов: 343.</p></div>
+<div class="controls"><div class="controls-row"><label class="search-label" for="filter">Поиск по тексту и данным автора<input type="search" id="filter" autocomplete="off"></label>
+<label for="city-filter">Город автора<select id="city-filter"><option value="all">Все города автора</option><option value="unknown">Город автора не указан</option><option value="city:Железногорск-Илимский">Железногорск-Илимский</option><option value="city:Санкт-Петербург">Санкт-Петербург</option></select></label>
+<label for="source-city-filter">Город / охват источника<select id="source-city-filter"><option value="all">Любой город / охват</option><option value="unknown">Не указан</option><option value="city:Россия и СНГ">Россия и СНГ</option><option value="city:Санкт-Петербург">Санкт-Петербург</option></select></label>
+<label for="self-description-filter">Самоописание<select id="self-description-filter"><option value="all">Любое</option><option value="feminine">Женский род</option><option value="masculine">Мужской род</option><option value="unknown">Не установлено</option></select></label>
+<label for="processing-filter">Обработка<select id="processing-filter"><option value="all">Все авторы</option><option value="unprocessed">Не обработаны</option><option value="processed">Обработаны</option></select></label></div>
+<div class="tools"><button type="button" id="reset-filters">Сбросить фильтры</button><button type="button" id="reset-position">В начало</button><button type="button" id="reset-processing">Сбросить отметки</button><button type="button" id="undo-processing-reset" hidden>Отменить сброс отметок</button></div>
+<div class="tools"><button type="button" id="export-state">Экспорт состояния</button><button type="button" id="import-state">Импорт состояния</button><input type="file" id="state-file" accept="application/json,.json" hidden><button type="button" id="export-state-copy">Сохранить HTML с отметками</button></div>
+<p id="shown" role="status" aria-live="polite">Показано блоков авторов: 4. Сообщений: 7.</p><p id="storage-status" role="status">Отметки, фильтры и позиция сохраняются в этом браузере. Для переноса используйте экспорт / импорт состояния или HTML с отметками.</p></div>
+<noscript><p>Для фильтров и отметок включите JavaScript. Все записи и исходные ссылки доступны ниже.</p></noscript>
+<div id="records"><section class="author-group" id="author-cda635652386711b19fa" data-author-key="uid:871155203" data-author-search="Татьяна Котикова
+id871155203
+871155203
+
+"><h2>Автор № 2 — <a href="https://vk.ru/id871155203" target="_blank" rel="noopener noreferrer">Татьяна Котикова</a></h2><nav class="primary-actions" aria-label="Ссылки на автора и оригинал"><a href="https://vk.ru/id871155203" target="_blank" rel="noopener noreferrer">Профиль автора</a><a href="https://vk.ru/wall-217213232_3303" target="_blank" rel="noopener noreferrer">Пост</a></nav><div class="identity"><span>VK ID: 871155203</span><span>Короткий адрес: id871155203</span></div><label class="author-process"><input type="checkbox" class="author-processed-toggle"> Обработано</label><p class="author-processing-status" aria-live="polite"></p><p>Город автора: не указан</p><p class="muted">Источник города автора: В доступной подробной информации города нет</p><p>Самоописание: женский род. Основание: Дословная форма «Работала» в собственном запросе; пол по имени или фото не определялся</p><p class="muted">Профессиональное самоописание профиля: Профессиональное публичное самоописание в заголовке и подробной информации не показано</p><p class="muted">Профиль проверен: 2026-12-09T18:19:14.145Z</p><p class="publication-heading">Последняя публикация</p><div class="author-latest"><article id="VK-0002" data-self-description="feminine" data-author-city="" data-source-city="Россия и СНГ"><h3>№ 2 — VK-0002</h3><div class="metadata"><span>VK-0002</span><span>Публикация: 9 дек 2026 в 11:46 (Europe/Kiev; точность метаданных до секунды)</span><span>ID записи / комментария: 3303</span><span>ID стены: -217213232</span><span>ID поста: 3303</span><span>ID источника в реестре: VK-SRC-000245</span><span>Источник: <a href="https://vk.ru/psf_vacancy" target="_blank" rel="noopener noreferrer">По Секрету Флористу: ВАКАНСИИ</a></span><span>Город / охват источника: Россия и СНГ</span><span>Участников на момент проверки: 5648</span></div><blockquote class="message-text"><a class="message-original" href="https://vk.ru/wall-217213232_3303" target="_blank" rel="noopener noreferrer">Анон.Ищу работу флористом.Работала   в маленьком магазине.График смены с 9 до 21:00  желательно.Или помощником флориста с обучением.Спасибо.
+
+Автор vk.ru/id871155203</a></blockquote><div class="actions"><a href="https://vk.ru/wall-217213232_3303" target="_blank" rel="noopener noreferrer">Открыть оригинал</a><a href="https://vk.ru/wall-217213232_3303" target="_blank" rel="noopener noreferrer">Исходный пост</a></div></article></div></section>
+<section class="author-group" id="author-8410b191366150ee9153" data-author-key="uid:758402699" data-author-search="Полина Клифосовская
+id758402699
+758402699
+
+"><h2>Автор № 4 — <a href="https://vk.ru/id758402699" target="_blank" rel="noopener noreferrer">Полина Клифосовская</a></h2><nav class="primary-actions" aria-label="Ссылки на автора и оригинал"><a href="https://vk.ru/id758402699" target="_blank" rel="noopener noreferrer">Профиль автора</a><a href="https://vk.ru/wall-98496885_42634" target="_blank" rel="noopener noreferrer">Пост</a><a href="https://vk.ru/wall-98496885_42634?reply=42678" target="_blank" rel="noopener noreferrer">Комментарий</a></nav><div class="identity"><span>VK ID: 758402699</span><span>Короткий адрес: id758402699</span></div><label class="author-process"><input type="checkbox" class="author-processed-toggle"> Обработано</label><p class="author-processing-status" aria-live="polite"></p><p>Город автора: не указан</p><p class="muted">Источник города автора: Город в доступных публичных полях не показан; Санкт-Петербург указан в запросе как место искомой работы</p><p>Самоописание: не установлено.</p><p class="muted">Профессиональное самоописание профиля: Закрытый профиль; профессиональное самоописание в публичной шапке и подробной информации не показано</p><p class="muted">Профиль проверен: 2026-12-09T20:02:28.816Z</p><p class="publication-heading">Последняя публикация</p><div class="author-latest"><article id="VK-0007" data-self-description="unknown" data-author-city="" data-source-city=""><h3>№ 7 — VK-0007</h3><div class="metadata"><span>VK-0007</span><span>Публикация: 7 декабря 2026 г. в 09:24 (Europe/Kiev)</span><span>ID записи / комментария: 42678</span><span>ID стены: -98496885</span><span>ID поста: 42634</span><span>ID источника в реестре: VK-SRC-000317</span><span>Источник: <a href="https://vk.ru/musiclance" target="_blank" rel="noopener noreferrer">𝄞 Работа для музыкантов ♫𝅘𝅥𝅮</a></span><span>Участников на момент проверки: 30900</span></div><blockquote class="message-text"><a class="message-original" href="https://vk.ru/wall-98496885_42634?reply=42678" target="_blank" rel="noopener noreferrer">Ищу работу преподавателем фортепиано и концертмейстером в Санкт-Петербурге,по вопросам пишите с личку.</a></blockquote><div class="actions"><a href="https://vk.ru/wall-98496885_42634?reply=42678" target="_blank" rel="noopener noreferrer">Открыть оригинал</a><a href="https://vk.ru/wall-98496885_42634" target="_blank" rel="noopener noreferrer">Исходный пост</a></div></article></div><details class="author-history" open><summary>Другие сообщения (3), от старых к новым; без даты — в начале</summary><div class="history-content"><article id="VK-0005" data-self-description="unknown" data-author-city="" data-source-city=""><h3>№ 5 — VK-0005</h3><nav class="primary-actions" aria-label="Ссылки на автора и оригинал"><a href="https://vk.ru/id758402699" target="_blank" rel="noopener noreferrer">Профиль автора</a><a href="https://vk.ru/wall-98496885_42662" target="_blank" rel="noopener noreferrer">Пост</a><a href="https://vk.ru/wall-98496885_42662?reply=42675" target="_blank" rel="noopener noreferrer">Комментарий</a></nav><div class="metadata"><span>VK-0005</span><span>Публикация: 7 дек 2026 в 9:22 (Europe/Kiev; метаданные до секунды)</span><span>ID записи / комментария: 42675</span><span>ID стены: -98496885</span><span>ID поста: 42662</span><span>ID источника в реестре: VK-SRC-000317</span><span>Источник: <a href="https://vk.ru/musiclance" target="_blank" rel="noopener noreferrer">𝄞 Работа для музыкантов ♫𝅘𝅥𝅮</a></span><span>Участников на момент проверки: 30900</span></div><blockquote class="message-text"><a class="message-original" href="https://vk.ru/wall-98496885_42662?reply=42675" target="_blank" rel="noopener noreferrer">Ищу работу преподавателем фортепиано и концертмейстером в Санкт-Петербурге,по вопросам пишите с личку.</a></blockquote><div class="actions"><a href="https://vk.ru/wall-98496885_42662?reply=42675" target="_blank" rel="noopener noreferrer">Открыть оригинал</a><a href="https://vk.ru/wall-98496885_42662" target="_blank" rel="noopener noreferrer">Исходный пост</a></div></article>
+<article id="VK-0004" data-self-description="unknown" data-author-city="" data-source-city=""><h3>№ 4 — VK-0004</h3><nav class="primary-actions" aria-label="Ссылки на автора и оригинал"><a href="https://vk.ru/id758402699" target="_blank" rel="noopener noreferrer">Профиль автора</a><a href="https://vk.ru/wall-98496885_42666" target="_blank" rel="noopener noreferrer">Пост</a><a href="https://vk.ru/wall-98496885_42666?reply=42676" target="_blank" rel="noopener noreferrer">Комментарий</a></nav><div class="metadata"><span>VK-0004</span><span>Публикация: 7 дек 2026 в 9:22 (Europe/Kiev; метаданные до секунды)</span><span>ID записи / комментария: 42676</span><span>ID стены: -98496885</span><span>ID поста: 42666</span><span>ID источника в реестре: VK-SRC-000317</span><span>Источник: <a href="https://vk.ru/musiclance" target="_blank" rel="noopener noreferrer">𝄞 Работа для музыкантов ♫𝅘𝅥𝅮</a></span><span>Участников на момент проверки: 30900</span></div><blockquote class="message-text"><a class="message-original" href="https://vk.ru/wall-98496885_42666?reply=42676" target="_blank" rel="noopener noreferrer">Ищу работу преподавателем фортепиано и концертмейстером в Санкт-Петербурге,по вопросам пишите с личку.</a></blockquote><div class="actions"><a href="https://vk.ru/wall-98496885_42666?reply=42676" target="_blank" rel="noopener noreferrer">Открыть оригинал</a><a href="https://vk.ru/wall-98496885_42666" target="_blank" rel="noopener noreferrer">Исходный пост</a></div></article>
+<article id="VK-0006" data-self-description="unknown" data-author-city="" data-source-city=""><h3>№ 6 — VK-0006</h3><nav class="primary-actions" aria-label="Ссылки на автора и оригинал"><a href="https://vk.ru/id758402699" target="_blank" rel="noopener noreferrer">Профиль автора</a><a href="https://vk.ru/wall-98496885_42651" target="_blank" rel="noopener noreferrer">Пост</a><a href="https://vk.ru/wall-98496885_42651?reply=42677" target="_blank" rel="noopener noreferrer">Комментарий</a></nav><div class="metadata"><span>VK-0006</span><span>Публикация: 7 дек 2026 в 9:22 (Europe/Kiev; метаданные до секунды)</span><span>ID записи / комментария: 42677</span><span>ID стены: -98496885</span><span>ID поста: 42651</span><span>ID источника в реестре: VK-SRC-000317</span><span>Источник: <a href="https://vk.ru/musiclance" target="_blank" rel="noopener noreferrer">𝄞 Работа для музыкантов ♫𝅘𝅥𝅮</a></span><span>Участников на момент проверки: 30900</span></div><blockquote class="message-text"><a class="message-original" href="https://vk.ru/wall-98496885_42651?reply=42677" target="_blank" rel="noopener noreferrer">Ищу работу преподавателем фортепиано и концертмейстером в Санкт-Петербурге,по вопросам пишите с личку.</a></blockquote><div class="actions"><a href="https://vk.ru/wall-98496885_42651?reply=42677" target="_blank" rel="noopener noreferrer">Открыть оригинал</a><a href="https://vk.ru/wall-98496885_42651" target="_blank" rel="noopener noreferrer">Исходный пост</a></div></article></div></details></section>
+<section class="author-group" id="author-2dda5b16d405378fd2f9" data-author-key="uid:154276976" data-author-search="Карина Яхимович
+kyakhimovich
+154276976
+КЕРАТИН | БОТОКС | ХОЛОДНОЕ ВОССТАНОВЛЕНИЕ | СПБ
+Санкт-Петербург"><h2>Автор № 1 — <a href="https://vk.ru/kyakhimovich" target="_blank" rel="noopener noreferrer">Карина Яхимович</a></h2><nav class="primary-actions" aria-label="Ссылки на автора и оригинал"><a href="https://vk.ru/kyakhimovich" target="_blank" rel="noopener noreferrer">Профиль автора</a><a href="https://vk.ru/topic-120598697_39696822" target="_blank" rel="noopener noreferrer">Тема</a><a href="https://vk.ru/topic-120598697_39696822?post=4365" target="_blank" rel="noopener noreferrer">Комментарий</a></nav><div class="identity"><span>VK ID: 154276976</span><span>Короткий адрес: kyakhimovich</span></div><label class="author-process"><input type="checkbox" class="author-processed-toggle"> Обработано</label><p class="author-processing-status" aria-live="polite"></p><p>Город автора: Санкт-Петербург</p><p class="muted">Источник города автора: Публичное поле города в профиле; evidence/profile-kyakhimovich.json</p><p>Самоописание: не установлено.</p><p class="bio">КЕРАТИН | БОТОКС | ХОЛОДНОЕ ВОССТАНОВЛЕНИЕ | СПБ</p><p class="muted">Профиль проверен: 2026-12-09T16:59:46.088Z</p><p class="publication-heading">Последняя публикация</p><div class="author-latest"><article id="VK-0001" data-self-description="unknown" data-author-city="Санкт-Петербург" data-source-city="Санкт-Петербург"><h3>№ 1 — VK-0001</h3><div class="metadata"><span>VK-0001</span><span>Публикация: 15 ноя в 23:26</span><span>ID записи / комментария: 4365</span><span>ID стены: -120598697</span><span>ID темы: 39696822</span><span>ID источника в реестре: VK-SRC-000101</span><span>Источник: <a href="https://vk.ru/leadrobbers" target="_blank" rel="noopener noreferrer">Гильдия Парикмахеров | СПб</a></span><span>Город / охват источника: Санкт-Петербург</span><span>Участников на момент проверки: 220900</span></div><blockquote class="message-text"><a class="message-original" href="https://vk.ru/topic-120598697_39696822?post=4365" target="_blank" rel="noopener noreferrer">Здравствуйте 
+Ищу работу мастером кератина,ботокса</a></blockquote><div class="actions"><a href="https://vk.ru/topic-120598697_39696822?post=4365" target="_blank" rel="noopener noreferrer">Открыть оригинал</a><a href="https://vk.ru/topic-120598697_39696822" target="_blank" rel="noopener noreferrer">Исходная тема</a></div></article></div></section>
+<section class="author-group" id="author-105a82221e4bce75f1f2" data-author-key="uid:486431357" data-author-search="Лера Малышева
+
+486431357
+
+Железногорск-Илимский"><h2>Автор № 3 — <a href="https://vk.ru/id486431357" target="_blank" rel="noopener noreferrer">Лера Малышева</a></h2><nav class="primary-actions" aria-label="Ссылки на автора и оригинал"><a href="https://vk.ru/id486431357" target="_blank" rel="noopener noreferrer">Профиль автора</a><a href="https://vk.ru/wall-217213232_3296" target="_blank" rel="noopener noreferrer">Пост</a></nav><div class="identity"><span>VK ID: 486431357</span></div><label class="author-process"><input type="checkbox" class="author-processed-toggle"> Обработано</label><p class="author-processing-status" aria-live="polite"></p><p>Город автора: Железногорск-Илимский</p><p class="muted">Источник города автора: Публичная строка под именем и поле «Город» в подробной информации совпали</p><p>Самоописание: не установлено.</p><p class="muted">Профессиональное самоописание профиля: Закрытый профиль; профессиональное самоописание в доступных публичных полях не показано</p><p class="muted">Профиль проверен: 2026-12-09T18:22:58.188Z</p><p class="publication-heading">Последняя публикация</p><div class="author-latest"><article id="VK-0003" data-self-description="unknown" data-author-city="Железногорск-Илимский" data-source-city="Россия и СНГ"><h3>№ 3 — VK-0003</h3><div class="metadata"><span>VK-0003</span><span>Публикация: 13 ноя 2026 в 13:29 (Europe/Kiev; метаданные до секунды)</span><span>ID записи / комментария: 3296</span><span>ID стены: -217213232</span><span>ID поста: 3296</span><span>ID источника в реестре: VK-SRC-000245</span><span>Источник: <a href="https://vk.ru/psf_vacancy" target="_blank" rel="noopener noreferrer">По Секрету Флористу: ВАКАНСИИ</a></span><span>Город / охват источника: Россия и СНГ</span><span>Участников на момент проверки: 5648</span></div><blockquote class="message-text"><a class="message-original" href="https://vk.ru/wall-217213232_3296" target="_blank" rel="noopener noreferrer">Г. Москва 
+Предлагаю своё резюме, ищу работу в Москве, опыт 4 года, на фото мои работы. 
+Связаться можно по номеру: 89160186005, вотсап, телеграмм, Макс
+
+vk.ru/id486431357</a></blockquote><div class="actions"><a href="https://vk.ru/wall-217213232_3296" target="_blank" rel="noopener noreferrer">Открыть оригинал</a><a href="https://vk.ru/wall-217213232_3296" target="_blank" rel="noopener noreferrer">Исходный пост</a></div></article></div></section></div><footer>Тексты приведены в исходном виде. Ссылки открывают страницы ВК; доступ к закрытым источникам зависит от вашей учётной записи.</footer>
+</main><script type="application/json" id="report-saved-state">{"version": 1, "updatedAt": 0}</script><script>(function () {
+  'use strict';
+  var KEY = 'vk-workseekers:state:v1';
+  function safeKey(key) { return typeof key === 'string' && /^(uid:[1-9][0-9]*|record:VK-[0-9]+)$/.test(key); }
+  function safeId(id) { return typeof id === 'string' && /^VK-[0-9]+$/.test(id); }
+  function boolMap(value) {
+    var result = Object.create(null);
+    if (value && typeof value === 'object' && !Array.isArray(value)) Object.keys(value).forEach(function (key) {
+      if (safeKey(key) && typeof value[key] === 'boolean') result[key] = value[key];
+    });
+    return result;
+  }
+  function finite(value) { var result = Number(value); return Number.isFinite(result) ? result : 0; }
+  function defaults() {
+    return { version: 1, updatedAt: 0, processed: [], authorProcessed: Object.create(null), details: Object.create(null),
+      filters: { query: '', city: 'all', sourceCity: 'all', form: 'all', processing: 'all' }, scroll: { y: 0, id: null, offset: 0, authorKey: null } };
+  }
+  function parse(value) {
+    try {
+      var x = typeof value === 'string' ? JSON.parse(value) : value;
+      if (!x || typeof x !== 'object' || Array.isArray(x) || x.version !== 1) return null;
+      // Preserve future optional state fields when rebuilding or exporting a report.
+      var result = Object.assign(Object.create(null), x, defaults());
+      result.updatedAt = Math.max(0, finite(x.updatedAt));
+      result.processed = Array.isArray(x.processed) ? Array.from(new Set(x.processed.filter(safeId))) : [];
+      result.authorProcessed = boolMap(x.authorProcessed);
+      result.details = boolMap(x.details);
+      var filters = x.filters && typeof x.filters === 'object' ? x.filters : {};
+      result.filters.query = typeof filters.query === 'string' ? filters.query : '';
+      if (typeof filters.city === 'string' && (['all', 'unknown'].includes(filters.city) || filters.city.indexOf('city:') === 0)) result.filters.city = filters.city;
+      if (typeof filters.sourceCity === 'string' && (['all', 'unknown'].includes(filters.sourceCity) || filters.sourceCity.indexOf('city:') === 0)) result.filters.sourceCity = filters.sourceCity;
+      if (['all', 'feminine', 'masculine', 'unknown'].includes(filters.form)) result.filters.form = filters.form;
+      if (['all', 'processed', 'unprocessed'].includes(filters.processing)) result.filters.processing = filters.processing;
+      if (x.scroll && typeof x.scroll === 'object') result.scroll = { y: Math.max(0, finite(x.scroll.y)), id: safeId(x.scroll.id) ? x.scroll.id : null,
+        offset: finite(x.scroll.offset), authorKey: safeKey(x.scroll.authorKey) ? x.scroll.authorKey : null };
+      return result;
+    } catch (_) { return null; }
+  }
+  function effectiveProcessed(state, groups) {
+    var marked = new Set(state.processed);
+    groups.forEach(function (group) {
+      if (Object.prototype.hasOwnProperty.call(state.authorProcessed, group.key)) group.ids.forEach(function (id) {
+        if (state.authorProcessed[group.key]) marked.add(id); else marked.delete(id);
+      });
+    });
+    return marked;
+  }
+  function markAuthor(state, group, checked) {
+    state.authorProcessed[group.key] = !!checked;
+    var marked = new Set(state.processed);
+    group.ids.forEach(function (id) { if (checked) marked.add(id); else marked.delete(id); });
+    state.processed = Array.from(marked);
+  }
+  // The pure state rules are also exercised offline by test_report.py.
+  if (typeof module !== 'undefined' && module.exports) module.exports = { KEY: KEY, parse: parse, defaults: defaults, effectiveProcessed: effectiveProcessed, markAuthor: markAuthor };
+  if (typeof document === 'undefined') return;
+
+  var search = document.getElementById('filter');
+  var city = document.getElementById('city-filter');
+  var sourceCity = document.getElementById('source-city-filter');
+  var form = document.getElementById('self-description-filter');
+  var processing = document.getElementById('processing-filter');
+  var status = document.getElementById('shown');
+  var storageStatus = document.getElementById('storage-status');
+  var cards = Array.from(document.querySelectorAll('article[id^="VK-"]'));
+  var known = new Set(cards.map(function (card) { return card.id; }));
+  var groups = Array.from(document.querySelectorAll('section.author-group')).map(function (node) {
+    var items = Array.from(node.querySelectorAll('article[id^="VK-"]'));
+    return { key: node.dataset.authorKey, node: node, cards: items, ids: items.map(function (card) { return card.id; }),
+      check: node.querySelector('.author-processed-toggle'), history: node.querySelector('details.author-history'),
+      label: node.querySelector('.author-processing-status') };
+  });
+  var owners = new Map();
+  groups.forEach(function (group) { group.cards.forEach(function (card) { owners.set(card.id, group); }); });
+  function say(message) { storageStatus.textContent = message; }
+  function unavailable() { say('Автосохранение недоступно. Используйте экспорт состояния или сохраните HTML с отметками.'); }
+  var seedNode = document.getElementById('report-saved-state');
+  var seed = parse(seedNode && seedNode.textContent);
+  var stored = null;
+  try { stored = parse(localStorage.getItem(KEY)); } catch (_) { unavailable(); }
+  var state = stored && (!seed || stored.updatedAt >= seed.updatedAt) ? stored : (seed || defaults());
+  var marked = new Set();
+  var restoring = true;
+  var timer;
+  var previousMarks = null;
+  var undo = document.getElementById('undo-processing-reset');
+
+  function hashCard() {
+    var id;
+    try { id = decodeURIComponent((window.location.hash || '').slice(1)); } catch (_) { return null; }
+    return known.has(id) ? document.getElementById(id) : null;
+  }
+  function displayed(card) {
+    var group = owners.get(card.id);
+    return !card.hidden && group && !group.node.hidden && (!group.history || group.history.open || !group.history.contains(card));
+  }
+  function visibleAnchor() {
+    var card = cards.find(function (node) { return displayed(node) && node.getBoundingClientRect().bottom > 0; });
+    return { y: window.scrollY || 0, id: card ? card.id : null, offset: card ? card.getBoundingClientRect().top : 0,
+      authorKey: card ? owners.get(card.id).key : null };
+  }
+  function save(captureScroll) {
+    state.processed = Array.from(marked);
+    state.filters = { query: search.value, city: city.value, sourceCity: sourceCity.value, form: form.value, processing: processing.value };
+    if (captureScroll && !restoring) state.scroll = visibleAnchor();
+    state.updatedAt = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) { unavailable(); }
+    return state;
+  }
+  function processedCount(group) { return group.ids.filter(function (id) { return marked.has(id); }).length; }
+  function update() {
+    marked = effectiveProcessed(state, groups);
+    var query = search.value.toLocaleLowerCase();
+    var contentFilter = !!query || city.value !== 'all' || sourceCity.value !== 'all' || form.value !== 'all';
+    var target = hashCard();
+    var count = 0, matchingCount = 0, completeCount = 0;
+    groups.forEach(function (group) {
+      var done = processedCount(group);
+      var complete = done === group.ids.length;
+      var partial = done > 0 && !complete;
+      if (complete) completeCount++;
+      group.check.checked = complete;
+      group.check.indeterminate = partial;
+      group.check.setAttribute('aria-checked', partial ? 'mixed' : String(complete));
+      group.node.classList.toggle('is-processed', complete);
+      group.node.classList.toggle('is-partially-processed', partial);
+      group.label.textContent = partial ? 'Обработано сообщений: ' + done + ' из ' + group.ids.length : '';
+      var authorText = (group.node.dataset.authorSearch || '').toLocaleLowerCase();
+      var matches = group.cards.filter(function (card) {
+        var authorCity = card.dataset.authorCity || '';
+        var cityMatch = city.value === 'all' || (city.value === 'unknown' ? !authorCity : city.value === 'city:' + authorCity);
+        var sourceValue = card.dataset.sourceCity || '';
+        var sourceMatch = sourceCity.value === 'all' || (sourceCity.value === 'unknown' ? !sourceValue : sourceCity.value === 'city:' + sourceValue);
+        var match = (authorText + '\n' + card.textContent.toLocaleLowerCase()).includes(query) && cityMatch && sourceMatch && (form.value === 'all' || card.dataset.selfDescription === form.value);
+        card.classList.toggle('filter-match', contentFilter && match);
+        return match;
+      });
+      var processingMatch = processing.value === 'all' || (processing.value === 'processed' ? complete : !complete);
+      var linked = !!target && group.cards.includes(target);
+      group.node.hidden = !(matches.length && processingMatch) && !linked;
+      if (!group.node.hidden) { count++; matchingCount += matches.length; }
+      if (group.history) {
+        var desired = Object.prototype.hasOwnProperty.call(state.details, group.key) ? state.details[group.key] : true;
+        var olderMatch = contentFilter && matches.some(function (card) { return group.history.contains(card); });
+        var open = desired || olderMatch || (linked && group.history.contains(target));
+        if (group.history.open !== open) { group.pendingHistoryOpen = open; group.history.open = open; }
+      }
+    });
+    status.textContent = 'Показано блоков авторов: ' + count + ' из ' + groups.length + '. Сообщений по фильтру: ' + matchingCount + ' из ' + cards.length + '. Обработано авторов: ' + completeCount + '.';
+  }
+  function setControls() {
+    search.value = state.filters.query;
+    [[city, state.filters.city], [sourceCity, state.filters.sourceCity]].forEach(function (pair) {
+      var control = pair[0], value = pair[1];
+      if (!Array.from(control.options).some(function (option) { return option.value === value; })) {
+        var option = document.createElement('option'); option.value = value;
+        option.textContent = value.slice(5) + ' (сейчас нет записей)'; control.appendChild(option);
+      }
+      control.value = value;
+    });
+    form.value = state.filters.form;
+    processing.value = state.filters.processing;
+  }
+  setControls();
+  groups.forEach(function (group) {
+    group.check.addEventListener('change', function () {
+      markAuthor(state, group, group.check.checked); update(); save(true);
+    });
+    if (group.history) group.history.addEventListener('toggle', function () {
+      if (group.pendingHistoryOpen !== undefined && group.history.open === group.pendingHistoryOpen) { delete group.pendingHistoryOpen; return; }
+      delete group.pendingHistoryOpen;
+      if (!restoring) { state.details[group.key] = group.history.open; save(true); }
+    });
+  });
+  search.addEventListener('input', function () { update(); save(true); });
+  [city, sourceCity, form, processing].forEach(function (control) { control.addEventListener('change', function () { update(); save(true); }); });
+  document.getElementById('reset-filters').addEventListener('click', function () { search.value = ''; city.value = 'all'; sourceCity.value = 'all'; form.value = 'all'; processing.value = 'all'; update(); save(true); });
+  document.getElementById('reset-processing').addEventListener('click', function () {
+    previousMarks = { processed: Array.from(marked), authorProcessed: boolMap(state.authorProcessed) };
+    state.processed = []; state.authorProcessed = Object.create(null);
+    undo.hidden = !previousMarks.processed.length && !Object.keys(previousMarks.authorProcessed).length;
+    update(); save(true);
+  });
+  undo.addEventListener('click', function () {
+    if (previousMarks) { state.processed = previousMarks.processed; state.authorProcessed = previousMarks.authorProcessed; }
+    previousMarks = null; undo.hidden = true; update(); save(true);
+  });
+  document.getElementById('reset-position').addEventListener('click', function () {
+    window.scrollTo(0, 0); state.scroll = { y: 0, id: null, offset: 0, authorKey: null }; save(false);
+  });
+  window.addEventListener('scroll', function () { if (!restoring) { clearTimeout(timer); timer = setTimeout(function () { save(true); }, 200); } }, { passive: true });
+  window.addEventListener('pagehide', function () { clearTimeout(timer); save(true); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { clearTimeout(timer); save(true); } });
+  window.addEventListener('hashchange', function () {
+    update(); var target = hashCard();
+    if (target) requestAnimationFrame(function () { target.scrollIntoView(); save(true); });
+  });
+  function download(content, type, name) {
+    var url = URL.createObjectURL(new Blob([content], { type: type }));
+    var anchor = document.createElement('a'); anchor.href = url; anchor.download = name;
+    document.body.appendChild(anchor); anchor.click(); anchor.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+  }
+  document.getElementById('export-state').addEventListener('click', function () {
+    download(JSON.stringify(save(true), null, 2), 'application/json;charset=utf-8', 'Реестр ВК — состояние.json');
+  });
+  document.getElementById('import-state').addEventListener('click', function () { document.getElementById('state-file').click(); });
+  document.getElementById('state-file').addEventListener('change', async function (event) {
+    var input = event.target, file = input.files && input.files[0];
+    if (!file) return;
+    try {
+      var imported = parse(await file.text());
+      if (!imported) { say('Состояние не импортировано: ожидается JSON состояния версии 1.'); return; }
+      state = imported; previousMarks = null; undo.hidden = true;
+      setControls(); update(); save(false); restorePosition(false);
+      say('Состояние импортировано. Отметки, фильтры и позиция восстановлены.');
+    } catch (_) { say('Состояние не импортировано: файл не удалось прочитать.'); }
+    finally { input.value = ''; }
+  });
+  document.getElementById('export-state-copy').addEventListener('click', function () {
+    var current = save(true);
+    var root = document.documentElement.cloneNode(true);
+    root.querySelector('#report-saved-state').textContent = JSON.stringify(current).replace(/</g, '\\u003c');
+    root.querySelectorAll('section.author-group').forEach(function (node) { node.hidden = false; });
+    root.querySelectorAll('article').forEach(function (node) { node.classList.remove('filter-match'); });
+    root.querySelectorAll('.author-processed-toggle').forEach(function (input) {
+      var key = input.closest('.author-group').dataset.authorKey;
+      var group = groups.find(function (candidate) { return candidate.key === key; });
+      if (group && processedCount(group) === group.ids.length) input.setAttribute('checked', ''); else input.removeAttribute('checked');
+    });
+    root.querySelector('#filter').setAttribute('value', search.value);
+    ['city-filter', 'source-city-filter', 'self-description-filter', 'processing-filter'].forEach(function (id) {
+      root.querySelectorAll('#' + id + ' option').forEach(function (option) {
+        if (option.value === document.getElementById(id).value) option.setAttribute('selected', ''); else option.removeAttribute('selected');
+      });
+    });
+    download('<!doctype html>\n' + root.outerHTML, 'text/html;charset=utf-8', 'Реестр ВК — с отметками.html');
+  });
+  function restorePosition(honorHash) {
+    var target = honorHash && hashCard();
+    if (target) { target.scrollIntoView(); return; }
+    var anchor = state.scroll.id && document.getElementById(state.scroll.id);
+    if ((!anchor || !displayed(anchor)) && state.scroll.authorKey) {
+      var group = groups.find(function (item) { return item.key === state.scroll.authorKey; });
+      if (group && !group.node.hidden) anchor = group.node;
+    }
+    var visible = anchor && !anchor.hidden && (!known.has(anchor.id) || displayed(anchor));
+    var y = visible ? (window.scrollY || 0) + anchor.getBoundingClientRect().top - state.scroll.offset : state.scroll.y;
+    window.scrollTo(0, Math.max(0, y));
+  }
+  update();
+  requestAnimationFrame(function () { requestAnimationFrame(function () { restorePosition(true); restoring = false; save(true); }); });
+}());
+</script></body></html>

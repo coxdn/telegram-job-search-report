@@ -1,4 +1,6 @@
-# Telegram Job Search Report
+# Job Search Reports
+
+## Telegram
 
 Static job search register from Telegram, covering November 7 to December 8, 2026. The report contains 329 messages.
 
@@ -7,3 +9,9 @@ Static job search register from Telegram, covering November 7 to December 8, 202
 The self-contained report is published as `job-search-register.html`. Its original contents are preserved. The site root redirects to the report. GitHub Pages serves the `main` branch from the repository root.
 
 Processing marks, filters, and reading position are stored in the viewer’s browser.
+
+## VK
+
+[Open the VK report](https://coxdn.github.io/telegram-job-search-report/vk-job-search-register.html)
+
+The self-contained VK report is published as `vk-job-search-register.html` and contains 7 records grouped into 4 author blocks. The publication omits the original navigation links to local supporting files. Record contents and interactive controls are preserved.
