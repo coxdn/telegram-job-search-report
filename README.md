@@ -14,4 +14,4 @@ Processing marks, filters, and reading position are stored in the viewer’s bro
 
 [Open the VK report](https://coxdn.github.io/telegram-job-search-report/vk-job-search-register.html)
 
-The self-contained VK report is published as `vk-job-search-register.html` and contains 133 records grouped into 78 author blocks. The publication omits the original navigation links to local supporting files. Record contents and interactive controls are preserved.
+The self-contained VK report is published as `vk-job-search-register.html` and contains 145 records grouped into 90 author blocks. The publication omits the original navigation links to local supporting files. Record contents and interactive controls are preserved.
