@@ -2,7 +2,7 @@
 
 ## Telegram
 
-Static job search register from Telegram, covering November 7 to December 8, 2026. The report contains 419 messages grouped into 275 author blocks.
+Static job search register from Telegram, covering November 7 to December 8, 2026. The report contains 471 messages grouped into 306 author blocks.
 
 [Open the report](https://coxdn.github.io/telegram-job-search-report/job-search-register.html)
 
@@ -14,4 +14,4 @@ Processing marks, filters, and reading position are stored in the viewer’s bro
 
 [Open the VK report](https://coxdn.github.io/telegram-job-search-report/vk-job-search-register.html)
 
-The self-contained VK report is published as `vk-job-search-register.html` and contains 320 records grouped into 193 author blocks. Record contents and interactive controls are preserved.
+The self-contained VK report is published as `vk-job-search-register.html` and contains 1204 records grouped into 441 author blocks. Record contents and interactive controls are preserved.
